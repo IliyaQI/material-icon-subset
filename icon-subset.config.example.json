@@ -1,0 +1,36 @@
+{
+  // Copy this file to "icon-subset.config.json" (next to icon_subset.py) and edit it.
+  // Comments and trailing commas are allowed. Every field is optional.
+  // Full reference: docs/parameters.md
+
+  // The project folder that "content" and "output" are resolved from, relative
+  // to THIS file. If you keep the tool in <project>/tools/icons/, use "../..".
+  // If the tool sits in the project's top-level folder, use ".".
+  "root": "../..",
+
+  // Where to look for icon names (globs, relative to "root").
+  "content": [
+    "app/**/*.php"
+    // , "public/assets/js/**/*.js"
+  ],
+
+  // Icons that must ALWAYS be included, e.g. names built dynamically in code
+  // that no regex can see.
+  "safelist": ["settings"],
+
+  // Optional. Regexes (one capture group each) that extract an icon name from
+  // your code. If you set this, it REPLACES the three built-in patterns.
+  // "patterns": [],
+
+  // Optional. When omitted, the font and its .codepoints file are found
+  // automatically (next to this file, in ./extra, ./src, ./fonts, ...).
+  "font": "extra/MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].ttf",
+  "codepoints": "extra/MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].codepoints",
+
+  // The woff2 file to generate (relative to "root").
+  "output": "public/assets/fonts/material-symbols/MaterialSymbolsOutlined.woff2",
+
+  // Remembers the icons of the previous run, only to report +/- changes
+  // (relative to this file).
+  "cache": ".used-icons-cache.json"
+}
